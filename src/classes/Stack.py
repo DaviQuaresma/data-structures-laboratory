@@ -22,7 +22,7 @@ class Stack():
     def __init__(self):
         self.__items = []
     
-    def push(self, item):
+    def push(self, item) -> int:
         """
         Adiciona um item de tipo qualquer na lista
 
@@ -30,10 +30,12 @@ class Stack():
             item (any): Valor do item
 
         Returns:
-            items: Lista dos items adicionados
+            item: Item adicionado
         """
         
         self.__items.append(item)
+        
+        return item
     
     def pop(self) -> bool:
            """
