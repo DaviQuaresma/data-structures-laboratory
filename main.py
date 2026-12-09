@@ -1,5 +1,6 @@
 from src.classes.Stack import Stack
 from src.classes.Queue import Queue
+from src.classes.LinkedList import LinkedList
 
 def exe():
     option = 0
@@ -10,6 +11,7 @@ def exe():
         print("=========================")
         print("1 - Stack (Pilha)")
         print("2 - Queue (Fila)")
+        print("3 - LinkedList (Lista encadeada)")
         print("0 - Sair")
         print("=========================")
         option = int(input("Escolha: "))
@@ -106,6 +108,38 @@ def exe():
                             print(f"A fila tem {queue.size()} elementos")
                         case 6:
                             print(f"Esses são todos os elementos da fila: {queue.all()}")
+                        case 7:
+                            print("Voltando...")
+                            break
+            case 3:
+                option = 0
+                linked_list = LinkedList()
+                
+                while True:
+                    print("\n=========================")
+                    print("Escolha uma operação")
+                    print("=========================")
+                    print("1 - Adicionar item")
+                    print("2 - Remover ultimo item")
+                    print("3 - Retorna o primeiro item da fila")
+                    print("4 - Verificar se está vazio")
+                    print("5 - Tamanho da fila")
+                    print("6 - Items da fila")
+                    print("7 - Voltar")
+                    print("=========================")
+                    option = int(input("Escolha: "))
+                    print("=========================\n")
+            
+                    if option is None:
+                        continue
+                    
+                    match option:
+                        case 1:
+                        case 2:
+                        case 3:
+                        case 4:
+                        case 5:
+                        case 6:
                         case 7:
                             print("Voltando...")
                             break
