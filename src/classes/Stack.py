@@ -1,4 +1,4 @@
-# Especificação — Stack v1
+# Especificação — Stack v1 ( Utiliza LIFO )
 
 # Método	Comportamento
 
@@ -48,7 +48,7 @@ class Stack():
                Bool
            """
            
-           return self.__items.pop()
+           return self.__items.pop(-1)
   
     def peek(self) -> int:
         """
