@@ -119,8 +119,8 @@ def exe():
                     print("\n=========================")
                     print("Escolha uma operação")
                     print("=========================")
-                    print("1 - Adicionar um nó no final")
-                    print("2 - Adicionar um nó no começo")
+                    print("1 - Adicionar um nó no começo")
+                    print("2 - Adicionar um nó no final")
                     print("3 - Adicionar em uma posição especifica")
                     print("7 - Voltar")
                     print("=========================")
@@ -133,12 +133,14 @@ def exe():
                     match option:
                         case 1:
                             value = str(input("Escreva o valor do novo nó: "))
-                            linked_list.append(value)
+                            linked_list.prepend(value)
                         case 2:
                             value = str(input("Escreva o valor do novo nó: "))
-                            linked_list.prepend(value)
+                            linked_list.append(value)
                         case 3:
-                            linked_list.insert()
+                            value = str(input("Escreva o valor do novo nó: "))
+                            index = int(input("Escreva a posição em index para adicionar o nó: "))
+                            linked_list.insert(value, index)
                         case 7:
                             print("Voltando...")
                             break

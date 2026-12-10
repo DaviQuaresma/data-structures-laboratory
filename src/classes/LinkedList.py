@@ -102,7 +102,7 @@ class LinkedList:
             return
 
 
-    def insert(self):
+    def insert(self, value: str, id: int):
         """
         Insere em uma posição específica
 
@@ -112,8 +112,31 @@ class LinkedList:
         Returns:
             item: primeiro da fila
         """
+        
+        new_node = Node(value)
+        index: int = 0
+        
+        first_node = self.__head
+        aux_node = first_node
+        previous_node = None
 
-        self.__run_list()
+        while aux_node is not None:
+            if id == index:
+                print(f"Previous Node: {previous_node}")
+                print(f"Aux Node: {aux_node}")
+                new_node.next = aux_node
+                
+                if previous_node is None:
+                    self.__head = new_node
+                else:
+                    previous_node.next = new_node
+                    
+                # new_node.check_node()
+                return
+                
+            index += 1
+            previous_node  = aux_node
+            aux_node = aux_node.next
 
     def remove(self):
         """
@@ -181,23 +204,12 @@ class LinkedList:
             items: Lista dos items adicionados
         """
 
+    @property
+    def length(self) -> int:
+        return self.__length
+    
     def __increase_length(self):
         self.__length = self.__length + 1
 
     def __decrease_length(self):
         self.__length = self.__length - 1
-
-    def __show_length(self):
-        return self.__length
-
-    def __run_list(self):
-        index: int = 0
-        first_node = self.__head
-        aux_node = first_node
-
-        while aux_node is not None:
-            print(f"Node: {aux_node}")
-            print(f"Next: {aux_node.next}")
-            print(f"ID: {index}")
-            index += 1
-            aux_node = aux_node.next

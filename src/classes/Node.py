@@ -30,5 +30,5 @@ class Node():
   
     # Semelhante a um Setter do Java
     @next.setter
-    def next(self, next: Node) -> Node | None:
+    def next(self, next: Node | None):
         self.__next = next
