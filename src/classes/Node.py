@@ -1,3 +1,5 @@
+from __future__ import annotations
+
 # Especificação — Node v1 ( nó individual da LinkedList )
 
 # Atributos
@@ -7,7 +9,7 @@
 
 class Node():
     __data: str
-    __next: None | Node
+    __next: Node | None
     
     def __init__(self, data: str):
         self.__next = None
@@ -19,3 +21,7 @@ class Node():
     def check_node(self):
         print(f"Nó vinculado: {self.__next}")
         print(f"Conteudo do Nó: {self.__data}")
+        
+    # Adicionando o método __str__ na classe Node, qualquer print(self.__next) vai exibir automaticamente o conteúdo legível do nó em vez do endereço de memória.
+    def __str__(self) -> str:
+        return f"Node(data='{self.__data}')"

@@ -119,12 +119,8 @@ def exe():
                     print("\n=========================")
                     print("Escolha uma operação")
                     print("=========================")
-                    print("1 - Adicionar item")
-                    print("2 - Remover ultimo item")
-                    print("3 - Retorna o primeiro item da fila")
-                    print("4 - Verificar se está vazio")
-                    print("5 - Tamanho da fila")
-                    print("6 - Items da fila")
+                    print("1 - Adicionar um nó no final")
+                    print("2 - Adicionar um nó no começo")
                     print("7 - Voltar")
                     print("=========================")
                     option = int(input("Escolha: "))
@@ -135,11 +131,11 @@ def exe():
                     
                     match option:
                         case 1:
+                            value = str(input("Escreva o valor do novo nó: "))
+                            linked_list.append(value)
                         case 2:
-                        case 3:
-                        case 4:
-                        case 5:
-                        case 6:
+                            value = str(input("Escreva o valor do novo nó: "))
+                            linked_list.prepend(value)
                         case 7:
                             print("Voltando...")
                             break

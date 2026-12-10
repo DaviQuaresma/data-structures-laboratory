@@ -1,4 +1,5 @@
-from Node import Node
+from __future__ import annotations
+from src.classes.Node import Node
 
 # Especificação — LinkedList v1 ( Utiliza FIFO )
 
@@ -31,15 +32,18 @@ from Node import Node
 # Manter head, tail e length consistentes.
 # Não utilizar bibliotecas externas.
 
-class LinkedList():
-    __head: Node
-    __tail: Node
+class LinkedList:
+    __head: Node | None
+    __tail: Node | None
     __length: int
-    
+
     def __init__(self):
+        self.__head = None
+        self.__tail = None
+        self.__length = 0
         return
-        
-    def append(self, item):
+
+    def append(self, data: str):
         """
         Adiciona um elemento ao final
 
@@ -50,8 +54,28 @@ class LinkedList():
             bool
         """
         
-        
-    def prepend(self):
+        new_node = Node(data)
+
+        if not self.__tail and not self.__head:
+            self.__tail = new_node
+            self.__head = new_node
+            self.__increase_length()
+            new_node.check_node()
+            print(self.__show_length())
+            return
+
+        if self.__tail:
+            new_node.add_node(self.__tail)
+            self.__tail = new_node
+            self.__increase_length()
+            new_node.check_node()
+            print(self.__show_length())
+            return
+
+        new_node.check_node()
+        print(self.__show_length())
+
+    def prepend(self, data: str):
         """
         Adiciona um elemento ao início
 
@@ -62,7 +86,27 @@ class LinkedList():
             item: Primeiro item da fila
         """
         
-        
+        new_node = Node(data)
+
+        if not self.__tail and not self.__head:
+            self.__tail = new_node
+            self.__head = new_node
+            self.__increase_length()
+            new_node.check_node()
+            print(self.__show_length())
+            return
+
+        if self.__head:
+            new_node.add_node(self.__head)
+            self.__head = new_node
+            self.__increase_length()
+            new_node.check_node()
+            print(self.__show_length())
+            return
+
+        new_node.check_node()
+        print(self.__show_length())
+
     def insert(self):
         """
         Insere em uma posição específica
@@ -73,8 +117,7 @@ class LinkedList():
         Returns:
             item: primeiro da fila
         """
-        
-        
+
     def remove(self):
         """
         Remove a primeira ocorrência do valor
@@ -85,8 +128,7 @@ class LinkedList():
         Returns:
             Bool
         """
-        
-   
+
     def find(self):
         """
         Procura um elemento e retorna o nó encontrado ou None
@@ -97,8 +139,7 @@ class LinkedList():
         Returns:
             int: Tamanho da lista
         """
-        
-   
+
     def get(self):
         """
         Retorna o valor da posição informada
@@ -109,8 +150,7 @@ class LinkedList():
         Returns:
             items: Lista dos items adicionados
         """
-        
-    
+
     def is_empty(self):
         """
         Informa se a lista está vazia
@@ -121,8 +161,7 @@ class LinkedList():
         Returns:
             items: Lista dos items adicionados
         """
-        
-    
+
     def size(self):
         """
         Retorna a quantidade de elementos
@@ -133,17 +172,23 @@ class LinkedList():
         Returns:
             items: Lista dos items adicionados
         """
-        
-    
+
     def to_list(self):
         """
         Retorna os valores em uma lista Python
-        
+
         Args:
             None
 
         Returns:
             items: Lista dos items adicionados
         """
+
+    def __increase_length(self):
+        self.__length = self.__length + 1
+    
+    def __decrease_length(self):
+        self.__length = self.__length - 1
         
-        
+    def __show_length(self):
+        return self.__length
