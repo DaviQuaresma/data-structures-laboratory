@@ -32,6 +32,7 @@ from src.classes.Node import Node
 # Manter head, tail e length consistentes.
 # Não utilizar bibliotecas externas.
 
+
 class LinkedList:
     __head: Node | None
     __tail: Node | None
@@ -53,7 +54,7 @@ class LinkedList:
         Returns:
             bool
         """
-        
+
         new_node = Node(data)
 
         if not self.__tail and not self.__head:
@@ -61,19 +62,17 @@ class LinkedList:
             self.__head = new_node
             self.__increase_length()
             new_node.check_node()
-            print(self.__show_length())
             return
 
         if self.__tail:
-            new_node.add_node(self.__tail)
+            old_tail = self.__tail
+            old_tail.next = new_node
+            
             self.__tail = new_node
+            
             self.__increase_length()
             new_node.check_node()
-            print(self.__show_length())
             return
-
-        new_node.check_node()
-        print(self.__show_length())
 
     def prepend(self, data: str):
         """
@@ -85,7 +84,7 @@ class LinkedList:
         Returns:
             item: Primeiro item da fila
         """
-        
+
         new_node = Node(data)
 
         if not self.__tail and not self.__head:
@@ -93,19 +92,15 @@ class LinkedList:
             self.__head = new_node
             self.__increase_length()
             new_node.check_node()
-            print(self.__show_length())
             return
 
         if self.__head:
-            new_node.add_node(self.__head)
+            new_node.next = self.__head
             self.__head = new_node
             self.__increase_length()
             new_node.check_node()
-            print(self.__show_length())
             return
 
-        new_node.check_node()
-        print(self.__show_length())
 
     def insert(self):
         """
@@ -117,6 +112,8 @@ class LinkedList:
         Returns:
             item: primeiro da fila
         """
+
+        self.__run_list()
 
     def remove(self):
         """
@@ -186,9 +183,21 @@ class LinkedList:
 
     def __increase_length(self):
         self.__length = self.__length + 1
-    
+
     def __decrease_length(self):
         self.__length = self.__length - 1
-        
+
     def __show_length(self):
         return self.__length
+
+    def __run_list(self):
+        index: int = 0
+        first_node = self.__head
+        aux_node = first_node
+
+        while aux_node is not None:
+            print(f"Node: {aux_node}")
+            print(f"Next: {aux_node.next}")
+            print(f"ID: {index}")
+            index += 1
+            aux_node = aux_node.next
