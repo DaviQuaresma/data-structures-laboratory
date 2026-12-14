@@ -1,7 +1,7 @@
 from __future__ import annotations
 from src.classes.Node import Node
 
-# Especificação — LinkedList v1 ( Utiliza FIFO )
+# Especificação — LinkedList v1
 
 # Implementar uma lista simplesmente encadeada (Singly Linked List)
 
@@ -119,11 +119,16 @@ class LinkedList:
                 print(f"Aux Node: {aux_node}")
                 new_node.next = aux_node
                 
+                if id == self.size():
+                    new_node.next = self.__tail
+                    self.__tail = new_node
+                
                 if previous_node is None:
                     self.__head = new_node
                 else:
                     previous_node.next = new_node
                     
+                
                 self.__increase_length()
                 return
                 
@@ -135,7 +140,8 @@ class LinkedList:
         """
         Remove a primeira ocorrência do valor
         """
-        if id > self.size():
+        
+        if id > self.size() and id >= 0:
             print(f"O indice escolhido ({id}) não existe na lista")
             return
             
@@ -190,7 +196,7 @@ class LinkedList:
         Informa se a lista está vazia
         """
         
-        return False if not self.size() else True
+        return self.__length == 0
         
     def size(self) -> int:
         """
