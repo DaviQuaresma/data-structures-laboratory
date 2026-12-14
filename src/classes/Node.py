@@ -31,3 +31,8 @@ class Node():
     @next.setter
     def next(self, next: Node | None):
         self.__next = next
+    
+    @property
+    def data(self) -> str | None:
+        return self.__data
+  

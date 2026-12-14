@@ -48,8 +48,12 @@ class LinkedList:
         """
         Adiciona um elemento ao final
         """
+        
+        if not data.strip():
+            print("O input está vazio, operação cancelada!")
+            return
 
-        new_node = Node(data)
+        new_node = Node(data.upper())
 
         if not self.__tail and not self.__head:
             self.__tail = new_node
@@ -72,8 +76,12 @@ class LinkedList:
         """
         Adiciona um elemento ao início
         """
+        
+        if not data.strip():
+            print("O input está vazio, operação cancelada!")
+            return
 
-        new_node = Node(data)
+        new_node = Node(data.upper())
 
         if not self.__tail and not self.__head:
             self.__tail = new_node
@@ -89,18 +97,20 @@ class LinkedList:
             new_node.check_node()
             return
 
-
     def insert(self, value: str, id: int):
         """
         Insere em uma posição específica
         """
         
+        if not value.strip():
+            print("O input está vazio, operação cancelada!")
+            return
+        
         if id > self.size():
             print(f"O indice escolhido ({id}) não existe na lista")
             return
         
-        
-        new_node = Node(value)
+        new_node = Node(value.upper())
         index: int = 0
         
         first_node = self.__head
@@ -186,7 +196,6 @@ class LinkedList:
         
         return False if not self.size() else True
         
-
     def size(self) -> int:
         """
         Retorna a quantidade de elementos
@@ -194,10 +203,22 @@ class LinkedList:
         
         return self.__length
 
-    def to_list(self):
+    def to_list(self) -> list:
         """
         Retorna os valores em uma lista Python
         """
+        new_list = []
+        
+        first_node = self.__head
+        aux_node = first_node
+    
+        while aux_node is not None:
+            new_list.append(aux_node.data)
+            aux_node = aux_node.next
+            
+        print(new_list)
+        
+        return new_list
 
     def see_list(self):
         """

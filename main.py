@@ -125,7 +125,8 @@ def exe():
                     print("4 - Ver lista")
                     print("5 - Remover um elemento")
                     print("6 - Ver o valor de um nó pelo id")
-                    print("7 - Voltar")
+                    print("7 - Converter em lista (list)")
+                    print("8 - Voltar")
                     print("=========================")
                     option = int(input("Escolha: "))
                     print("=========================\n")
@@ -153,6 +154,8 @@ def exe():
                             index = int(input("Escreva o id do nó para ver seu valor e posição: "))
                             linked_list.find(index)
                         case 7:
+                            linked_list.to_list()
+                        case 8:
                             print("Voltando...")
                             break
             case 0:
