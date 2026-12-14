@@ -135,7 +135,7 @@ class LinkedList:
             previous_node  = aux_node
             aux_node = aux_node.next
 
-    def remove(self):
+    def remove(self, id: int):
         """
         Remove a primeira ocorrência do valor
 
@@ -145,9 +145,33 @@ class LinkedList:
         Returns:
             Bool
         """
+        if id > self.size():
+            print(f"O indice escolhido ({id}) não existe na lista")
+            return
+            
+        index: int = 0
         
-    
+        first_node = self.__head
+        aux_node = first_node
+        previous_node = None
 
+        while aux_node is not None:
+            if id == index:
+                print(f"Previous Node: {previous_node}")
+                print(f"Aux Node: {aux_node}")
+                
+                if previous_node is None:
+                    self.__head = aux_node.next
+                else:
+                    previous_node.next = aux_node.next
+                    
+                self.__decrease_length()
+                return
+                
+            index += 1
+            previous_node = aux_node
+            aux_node = aux_node.next
+    
     def find(self):
         """
         Procura um elemento e retorna o nó encontrado ou None

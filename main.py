@@ -123,6 +123,7 @@ def exe():
                     print("2 - Adicionar um nó no final")
                     print("3 - Adicionar em uma posição especifica")
                     print("4 - Ver lista")
+                    print("5 - Remover um elemento")
                     print("7 - Voltar")
                     print("=========================")
                     option = int(input("Escolha: "))
@@ -144,6 +145,9 @@ def exe():
                             linked_list.insert(value, index)
                         case 4:
                             linked_list.see_list()
+                        case 5:
+                            index = int(input("Escreva o id do nó para remove-lo: "))
+                            linked_list.remove(index)
                         case 7:
                             print("Voltando...")
                             break
