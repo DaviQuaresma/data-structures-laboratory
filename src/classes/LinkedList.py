@@ -156,15 +156,28 @@ class LinkedList:
             previous_node = aux_node
             aux_node = aux_node.next
     
-    def find(self):
+    def find(self, id: int):
         """
         Procura um elemento e retorna o nó encontrado ou None
         """
+        
+        if id > self.size():
+            print(f"O indice escolhido ({id}) não existe na lista")
+            return
+        
+        index: int = 0
+        
+        first_node = self.__head
+        aux_node = first_node
 
-    def get(self):
-        """
-        Retorna o valor da posição informada
-        """
+        while aux_node is not None:
+            if id == index:
+                print(f"Valor do nó encontrado no indice: {id}")
+                print(aux_node.check_node())
+                return
+                
+            index += 1
+            aux_node = aux_node.next
 
     def is_empty(self) -> bool:
         """
@@ -187,6 +200,9 @@ class LinkedList:
         """
 
     def see_list(self):
+        """
+        Visualiza os elementos e seus parentes
+        """
         first_node = self.__head
         aux_node = first_node
 
