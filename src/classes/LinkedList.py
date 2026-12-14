@@ -49,10 +49,7 @@ class LinkedList:
         Adiciona um elemento ao final
 
         Args:
-            item (int): Valor do item
-
-        Returns:
-            bool
+            data: str
         """
 
         new_node = Node(data)
@@ -79,10 +76,7 @@ class LinkedList:
         Adiciona um elemento ao início
 
         Args:
-            None
-
-        Returns:
-            item: Primeiro item da fila
+            data: str
         """
 
         new_node = Node(data)
@@ -107,11 +101,14 @@ class LinkedList:
         Insere em uma posição específica
 
         Args:
-            None
-
-        Returns:
-            item: primeiro da fila
+            value: str
+            id: int
         """
+        
+        if id > self.size():
+            print(f"O indice escolhido ({id}) não existe na lista")
+            return
+        
         
         new_node = Node(value)
         index: int = 0
@@ -131,7 +128,7 @@ class LinkedList:
                 else:
                     previous_node.next = new_node
                     
-                # new_node.check_node()
+                self.__increase_length()
                 return
                 
             index += 1
@@ -148,6 +145,8 @@ class LinkedList:
         Returns:
             Bool
         """
+        
+    
 
     def find(self):
         """
@@ -171,18 +170,18 @@ class LinkedList:
             items: Lista dos items adicionados
         """
 
-    def is_empty(self):
+    def is_empty(self) -> bool:
         """
         Informa se a lista está vazia
 
-        Args:
-            None
-
         Returns:
-            items: Lista dos items adicionados
+            Bool
         """
+        
+        return False if not self.size() else True
+        
 
-    def size(self):
+    def size(self) -> int:
         """
         Retorna a quantidade de elementos
 
@@ -192,6 +191,8 @@ class LinkedList:
         Returns:
             items: Lista dos items adicionados
         """
+        
+        return self.__length
 
     def to_list(self):
         """
