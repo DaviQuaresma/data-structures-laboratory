@@ -122,6 +122,7 @@ def exe():
                     print("1 - Adicionar um nó no começo")
                     print("2 - Adicionar um nó no final")
                     print("3 - Adicionar em uma posição especifica")
+                    print("4 - Ver lista")
                     print("7 - Voltar")
                     print("=========================")
                     option = int(input("Escolha: "))
@@ -141,6 +142,8 @@ def exe():
                             value = str(input("Escreva o valor do novo nó: "))
                             index = int(input("Escreva a posição em index para adicionar o nó: "))
                             linked_list.insert(value, index)
+                        case 4:
+                            linked_list.see_list()
                         case 7:
                             print("Voltando...")
                             break

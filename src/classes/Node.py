@@ -16,8 +16,7 @@ class Node():
         self.__data = data
         
     def check_node(self):
-        print(f"Nó vinculado: {self.__next}")
-        print(f"Conteudo do Nó: {self.__data}")
+        print(f"Nó: {self.__data} está vinculado ao nó {self.__next}")
         
     # Adicionando o método __str__ na classe Node, qualquer print(self.__next) vai exibir automaticamente o conteúdo legível do nó em vez do endereço de memória.
     def __str__(self) -> str:

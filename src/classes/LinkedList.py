@@ -204,6 +204,15 @@ class LinkedList:
             items: Lista dos items adicionados
         """
 
+    def see_list(self):
+        first_node = self.__head
+        aux_node = first_node
+
+        while aux_node is not None:
+            aux_node.check_node()
+            aux_node = aux_node.next
+
+
     @property
     def length(self) -> int:
         return self.__length
