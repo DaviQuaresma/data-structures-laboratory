@@ -59,7 +59,6 @@ class LinkedList:
             self.__tail = new_node
             self.__head = new_node
             self.__increase_length()
-            new_node.check_node()
             return
 
         if self.__tail:
@@ -69,7 +68,6 @@ class LinkedList:
             self.__tail = new_node
             
             self.__increase_length()
-            new_node.check_node()
             return
 
     def prepend(self, data: str):
@@ -87,14 +85,12 @@ class LinkedList:
             self.__tail = new_node
             self.__head = new_node
             self.__increase_length()
-            new_node.check_node()
             return
 
         if self.__head:
             new_node.next = self.__head
             self.__head = new_node
             self.__increase_length()
-            new_node.check_node()
             return
 
     def insert(self, value: str, id: int):

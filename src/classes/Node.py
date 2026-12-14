@@ -33,6 +33,6 @@ class Node():
         self.__next = next
     
     @property
-    def data(self) -> str | None:
+    def data(self) -> str:
         return self.__data
   
