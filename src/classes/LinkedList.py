@@ -115,8 +115,6 @@ class LinkedList:
 
         while aux_node is not None:
             if id == index:
-                print(f"Previous Node: {previous_node}")
-                print(f"Aux Node: {aux_node}")
                 new_node.next = aux_node
                 
                 if id == self.size():
@@ -153,9 +151,6 @@ class LinkedList:
 
         while aux_node is not None:
             if id == index:
-                print(f"Previous Node: {previous_node}")
-                print(f"Aux Node: {aux_node}")
-                
                 if previous_node is None:
                     self.__head = aux_node.next
                 else:
@@ -168,14 +163,14 @@ class LinkedList:
             previous_node = aux_node
             aux_node = aux_node.next
     
-    def find(self, id: int):
+    def find(self, id: int) -> str | None:
         """
         Procura um elemento e retorna o nó encontrado ou None
         """
         
         if id > self.size():
             print(f"O indice escolhido ({id}) não existe na lista")
-            return
+            return None
         
         index: int = 0
         
@@ -184,9 +179,7 @@ class LinkedList:
 
         while aux_node is not None:
             if id == index:
-                print(f"Valor do nó encontrado no indice: {id}")
-                print(aux_node.check_node())
-                return
+                return aux_node.data
                 
             index += 1
             aux_node = aux_node.next
@@ -218,8 +211,6 @@ class LinkedList:
             new_list.append(aux_node.data)
             aux_node = aux_node.next
             
-        print(new_list)
-        
         return new_list
 
     def see_list(self):
@@ -230,7 +221,7 @@ class LinkedList:
         aux_node = first_node
 
         while aux_node is not None:
-            aux_node.check_node()
+            print(f"Node:{aux_node.data} -> Next:{aux_node.next}")
             aux_node = aux_node.next
 
 

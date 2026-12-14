@@ -152,7 +152,14 @@ def exe():
                             linked_list.remove(index)
                         case 6:
                             index = int(input("Escreva o id do nó para ver seu valor e posição: "))
-                            linked_list.find(index)
+                            
+                            result = linked_list.find(index)
+                            
+                            if not result:
+                                print("Conteudo não encontrado!")
+                            else:
+                                print(f"Conteudo por id: {result}")    
+                            
                         case 7:
                             linked_list.to_list()
                         case 8:
