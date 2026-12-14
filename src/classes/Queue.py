@@ -27,12 +27,6 @@ class Queue():
     def enqueue(self, item) -> bool:
         """
         Adiciona um elemento ao final da fila
-
-        Args:
-            item (int): Valor do item
-
-        Returns:
-            bool
         """
         
         self.__items.append(item)
@@ -42,12 +36,6 @@ class Queue():
     def dequeue(self) -> int:
         """
         Remove e retorna o primeiro elemento
-
-        Args:
-            None
-
-        Returns:
-            item: Primeiro item da fila
         """
         
         return self.__items.pop(0)
@@ -56,12 +44,6 @@ class Queue():
     def front(self) -> int:
         """
         Retorna o primeiro elemento sem removê-lo
-
-        Args:
-            None
-
-        Returns:
-            item: primeiro da fila
         """
         
         return self.__items[0]
@@ -69,12 +51,6 @@ class Queue():
     def is_empty(self) -> bool:
         """
         Adiciona um item de tipo qualquer na lista
-
-        Args:
-            None
-
-        Returns:
-            Bool
         """
         
         return True if len(self.__items) <= 0 else False
@@ -82,12 +58,6 @@ class Queue():
     def size(self) -> int:
         """
         Devolve o tamanho da lista
-
-        Args:
-            None
-
-        Returns:
-            int: Tamanho da lista
         """
         
         return len(self.__items)
@@ -95,12 +65,6 @@ class Queue():
     def all(self) -> list:
         """
         Retorna a lista
-
-        Args:
-            None
-
-        Returns:
-            items: Lista dos items adicionados
         """
         
         return self.__items

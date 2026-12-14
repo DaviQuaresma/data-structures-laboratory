@@ -47,9 +47,6 @@ class LinkedList:
     def append(self, data: str):
         """
         Adiciona um elemento ao final
-
-        Args:
-            data: str
         """
 
         new_node = Node(data)
@@ -74,9 +71,6 @@ class LinkedList:
     def prepend(self, data: str):
         """
         Adiciona um elemento ao início
-
-        Args:
-            data: str
         """
 
         new_node = Node(data)
@@ -99,10 +93,6 @@ class LinkedList:
     def insert(self, value: str, id: int):
         """
         Insere em uma posição específica
-
-        Args:
-            value: str
-            id: int
         """
         
         if id > self.size():
@@ -138,12 +128,6 @@ class LinkedList:
     def remove(self, id: int):
         """
         Remove a primeira ocorrência do valor
-
-        Args:
-            None
-
-        Returns:
-            Bool
         """
         if id > self.size():
             print(f"O indice escolhido ({id}) não existe na lista")
@@ -175,31 +159,16 @@ class LinkedList:
     def find(self):
         """
         Procura um elemento e retorna o nó encontrado ou None
-
-        Args:
-            None
-
-        Returns:
-            int: Tamanho da lista
         """
 
     def get(self):
         """
         Retorna o valor da posição informada
-
-        Args:
-            None
-
-        Returns:
-            items: Lista dos items adicionados
         """
 
     def is_empty(self) -> bool:
         """
         Informa se a lista está vazia
-
-        Returns:
-            Bool
         """
         
         return False if not self.size() else True
@@ -208,12 +177,6 @@ class LinkedList:
     def size(self) -> int:
         """
         Retorna a quantidade de elementos
-
-        Args:
-            None
-
-        Returns:
-            items: Lista dos items adicionados
         """
         
         return self.__length
@@ -221,12 +184,6 @@ class LinkedList:
     def to_list(self):
         """
         Retorna os valores em uma lista Python
-
-        Args:
-            None
-
-        Returns:
-            items: Lista dos items adicionados
         """
 
     def see_list(self):

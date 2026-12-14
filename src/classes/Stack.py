@@ -25,12 +25,6 @@ class Stack():
     def push(self, item) -> int:
         """
         Adiciona um item de tipo qualquer na lista
-
-        Args:
-            item (any): Valor do item
-
-        Returns:
-            item: Item adicionado
         """
         
         self.__items.append(item)
@@ -40,12 +34,6 @@ class Stack():
     def pop(self) -> bool:
            """
            Remove o ultimo item da lista
-   
-           Args:
-               None
-   
-           Returns:
-               Bool
            """
            
            return self.__items.pop(-1)
@@ -53,12 +41,6 @@ class Stack():
     def peek(self) -> int:
         """
         Adiciona um item de tipo qualquer na lista
-
-        Args:
-            None
-
-        Returns:
-            int: Valor do indice topo
         """
         
         return self.__items[-1]
@@ -66,12 +48,6 @@ class Stack():
     def is_empty(self) -> bool:
         """
         Adiciona um item de tipo qualquer na lista
-
-        Args:
-            None
-
-        Returns:
-            Bool
         """
         
         return True if len(self.__items) <= 0 else False
@@ -79,12 +55,6 @@ class Stack():
     def size(self) -> int:
         """
         Adiciona um item de tipo qualquer na lista
-
-        Args:
-            None
-
-        Returns:
-            int: Tamanho da lista
         """
         
         return len(self.__items)
@@ -92,12 +62,6 @@ class Stack():
     def all(self) -> list:
         """
         Retorna a lista lista
-
-        Args:
-            None
-
-        Returns:
-            items: Lista dos items adicionados
         """
         
         return self.__items
