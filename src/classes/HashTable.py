@@ -47,6 +47,14 @@ class HashTable:
     
     def insert(self, key: str, value: str | int) -> None:
         index = self.__sha_function(key)
+        
+        # Atualiza
+        for i, (k, v) in enumerate(self.__buckets[index]):
+            if k == key:
+                self.__buckets[index][i] = (key, value)
+                return
+        
+        # Cria
         self.__buckets[index].append((key, value))
         self.length = True
         
@@ -56,7 +64,17 @@ class HashTable:
         
         if load >= percentage_rule:
             self.__rehashing()
-    
+            
+            
+    def get(self, key: str) -> str | int | None:
+        index = self.__sha_function(key)
+        item = self.__buckets[index]
+        
+        for k, value in item:
+            if k == key:
+                return value
+        
+        return None
     
     # Implemente o algoritimo SHA, ele garante que entradas parecidas não gerem colisões na redistribuição do array
     def __sha_function(self, key: str) -> int:
