@@ -75,6 +75,18 @@ class HashTable:
                 return value
         
         return None
+  
+    def delete(self, key: str) -> bool | None:
+        index = self.__sha_function(key)
+        print(index)
+                
+        for i, (k, v) in enumerate(self.__buckets[index]):
+            if k == key:
+                self.__buckets[index].pop(i)
+                self.length = False
+                return True
+            
+        return None
     
     # Implemente o algoritimo SHA, ele garante que entradas parecidas não gerem colisões na redistribuição do array
     def __sha_function(self, key: str) -> int:

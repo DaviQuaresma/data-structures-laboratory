@@ -177,6 +177,7 @@ def exe():
                     print("=========================")
                     print("1 - Inserir ou Atualizar um par")
                     print("2 - Recupera o valor pela chave")
+                    print("3 - Remove um elemento pela chave")
                     print("8 - Voltar")
                     print("=========================")
                     option = int(input("Escolha: "))
@@ -193,6 +194,10 @@ def exe():
                         case 2:
                             key = str(input("Digite uma chave para ver seu valor: "))
                             result = hash_table.get(key)
+                            print(f"Valor de retorno: {result}")
+                        case 3:
+                            key = str(input("Digite uma chave para remover: "))
+                            result = hash_table.delete(key)
                             print(f"Valor de retorno: {result}")
                         case 8:
                             print("Voltando...")
