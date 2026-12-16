@@ -1,6 +1,7 @@
 from src.classes.Stack import Stack
 from src.classes.Queue import Queue
 from src.classes.LinkedList import LinkedList
+from src.classes.HashTable import HashTable
 
 def exe():
     option = 0
@@ -12,6 +13,7 @@ def exe():
         print("1 - Stack (Pilha)")
         print("2 - Queue (Fila)")
         print("3 - LinkedList (Lista encadeada)")
+        print("4 - HashTable (Tabela chave/valor)")
         print("0 - Sair")
         print("=========================")
         option = int(input("Escolha: "))
@@ -162,6 +164,31 @@ def exe():
                             
                         case 7:
                             linked_list.to_list()
+                        case 8:
+                            print("Voltando...")
+                            break
+            case 4:
+                option = 0
+                hash_table = HashTable()
+                
+                while True:
+                    print("\n=========================")
+                    print("Escolha uma operação")
+                    print("=========================")
+                    print("1 - Inserir ou Atualizar um valor")
+                    print("8 - Voltar")
+                    print("=========================")
+                    option = int(input("Escolha: "))
+                    print("=========================\n")
+            
+                    if option is None:
+                        continue
+                    
+                    match option:
+                        case 1:
+                            key = str(input("Selecione ou crie a chave: "))
+                            value = str(input("Escreva o valor da chave: "))
+                            hash_table.insert(key, value)
                         case 8:
                             print("Voltando...")
                             break
