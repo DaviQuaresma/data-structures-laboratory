@@ -19,8 +19,6 @@ import hashlib
 # get(key)	Recupera o valor pela chave
 # remove(key)	Remove um elemento pela chave
 # contains(key)	Verifica se uma chave existe
-# size()	Retorna a quantidade de elementos
-# is_empty()	Verifica se está vazia
 # hash_function(key)	Calcula o índice da chave
 # keys()	Retorna as chaves armazenadas
 # values()	Retorna os valores armazenados
@@ -75,10 +73,42 @@ class HashTable:
                 return value
         
         return None
-  
+    
+    def contains(self, key: str) -> bool:
+        index = self.__sha_function(key)
+        item = self.__buckets[index]
+        
+        for k, value in item:
+            if k == key:
+                return True
+        
+        return False
+     
+    def keys(self) -> list:
+        keys_list = []
+        
+        for i in self.__buckets:
+            if not i:
+                continue
+            else:
+                keys_list.append(i[0][0])
+                
+        return keys_list
+    
+    def values(self) -> list:
+        
+        values_list = []
+        
+        for i in self.__buckets:
+            if not i:
+                continue
+            else:
+                values_list.append(i[0][1])
+                                
+        return values_list
+
     def delete(self, key: str) -> bool | None:
         index = self.__sha_function(key)
-        print(index)
                 
         for i, (k, v) in enumerate(self.__buckets[index]):
             if k == key:

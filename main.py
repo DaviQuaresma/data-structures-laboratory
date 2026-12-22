@@ -178,6 +178,9 @@ def exe():
                     print("1 - Inserir ou Atualizar um par")
                     print("2 - Recupera o valor pela chave")
                     print("3 - Remove um elemento pela chave")
+                    print("4 - Valida se a chave existe")
+                    print("5 - Retorna as chaves armazenadas")
+                    print("6 - Retorna os valores armazenados")
                     print("8 - Voltar")
                     print("=========================")
                     option = int(input("Escolha: "))
@@ -198,6 +201,16 @@ def exe():
                         case 3:
                             key = str(input("Digite uma chave para remover: "))
                             result = hash_table.delete(key)
+                            print(f"Valor de retorno: {result}")
+                        case 4:
+                            key = str(input("Digite uma chave para verificar: "))
+                            result = hash_table.contains(key)
+                            print("Existe!" if result else "Não existe!")
+                        case 5:
+                            result = hash_table.keys()
+                            print(f"Valor de retorno: {result}")
+                        case 6:
+                            result = hash_table.values()
                             print(f"Valor de retorno: {result}")
                         case 8:
                             print("Voltando...")
