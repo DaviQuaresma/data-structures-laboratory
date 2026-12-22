@@ -44,7 +44,7 @@ class HashTable:
         return
     
     def insert(self, key: str, value: str | int) -> None:
-        index = self.__sha_function(key)
+        index = self.__hash_function(key)
         
         # Atualiza
         for i, (k, v) in enumerate(self.__buckets[index]):
@@ -65,7 +65,7 @@ class HashTable:
             
             
     def get(self, key: str) -> str | int | None:
-        index = self.__sha_function(key)
+        index = self.__hash_function(key)
         item = self.__buckets[index]
         
         for k, value in item:
@@ -75,7 +75,7 @@ class HashTable:
         return None
     
     def contains(self, key: str) -> bool:
-        index = self.__sha_function(key)
+        index = self.__hash_function(key)
         item = self.__buckets[index]
         
         for k, value in item:
@@ -108,7 +108,7 @@ class HashTable:
         return values_list
 
     def delete(self, key: str) -> bool:
-        index = self.__sha_function(key)
+        index = self.__hash_function(key)
                 
         for i, (k, v) in enumerate(self.__buckets[index]):
             if k == key:
@@ -118,15 +118,15 @@ class HashTable:
             
         return False
     
-    # Implemente o algoritimo SHA, ele garante que entradas parecidas não gerem colisões na redistribuição do array
-    def __sha_function(self, key: str) -> int:
-        # 1. Gera o hash SHA-256 em formato hexadecimal
-        sha_hex = hashlib.sha256(key.encode("utf-8")).hexdigest()
-        
-        # 2. Converte o hexadecimal (base 16) para um inteiro
-        hash_int = int(sha_hex, 16)
-           
-        # 3. Usa o módulo para garantir que o índice caiba no array
+    def __sha256(self, key: str) -> str:
+        # Gera um digest SHA-256 da chave em hexadecimal.
+        return hashlib.sha256(key.encode("utf-8")).hexdigest()
+
+    def __hash_function(self, key: str) -> int:
+        # Converte o digest hexadecimal em inteiro.
+        hash_int = int(self.__sha256(key), 16)
+
+        # Mapeia o hash para um índice válido.
         return hash_int % self.__capacity
     
     def __rehashing(self) -> None:
@@ -139,5 +139,5 @@ class HashTable:
         
         for item in old_arr:
             for key, value in item:
-                index = self.__sha_function(key)
+                index = self.__hash_function(key)
                 self.__buckets[index].append((key, value))
