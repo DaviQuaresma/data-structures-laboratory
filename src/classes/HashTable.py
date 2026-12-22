@@ -40,7 +40,7 @@ class HashTable:
     def __init__(self, capacity: int = 2):
         self.__length = 0
         self.__capacity = capacity
-        self.__buckets = [[] for _ in range(self.capacity)]
+        self.__buckets = [[] for _ in range(self.__capacity)]
         return
     
     def insert(self, key: str, value: str | int) -> None:
@@ -54,10 +54,10 @@ class HashTable:
         
         # Cria
         self.__buckets[index].append((key, value))
-        self.length = True
+        self.__length += 1
         
         # A regra de negocio do redimencionamento vai ser dobrar de tamanho caso esteja a 75% de carga
-        load = self.length / self.capacity
+        load = self.__length / self.__capacity
         percentage_rule = 75 / 100
         
         if load >= percentage_rule:
@@ -107,16 +107,16 @@ class HashTable:
                                 
         return values_list
 
-    def delete(self, key: str) -> bool | None:
+    def delete(self, key: str) -> bool:
         index = self.__sha_function(key)
                 
         for i, (k, v) in enumerate(self.__buckets[index]):
             if k == key:
                 self.__buckets[index].pop(i)
-                self.length = False
+                self.__length -= 1
                 return True
             
-        return None
+        return False
     
     # Implemente o algoritimo SHA, ele garante que entradas parecidas não gerem colisões na redistribuição do array
     def __sha_function(self, key: str) -> int:
@@ -127,38 +127,17 @@ class HashTable:
         hash_int = int(sha_hex, 16)
            
         # 3. Usa o módulo para garantir que o índice caiba no array
-        return hash_int % self.capacity
+        return hash_int % self.__capacity
     
     def __rehashing(self) -> None:
         #Guardando dados antigos
         old_arr = self.__buckets
         
         # Atualizando hash com novo tamanho
-        self.capacity = 2
-        self.__buckets = [[] for _ in range(self.capacity)]
+        self.__capacity *= 2
+        self.__buckets = [[] for _ in range(self.__capacity)]
         
         for item in old_arr:
             for key, value in item:
                 index = self.__sha_function(key)
                 self.__buckets[index].append((key, value))
-        
-        
-    @property
-    def length(self) -> int:
-        return self.__length
-    
-    @length.setter
-    def length(self, increase: bool) -> None:
-        if increase:
-            self.__length = self.__length + 1
-        else:
-            self.__length = self.__length - 1
-        
-    @property
-    def capacity(self) -> int:
-        return self.__capacity
-    
-    @capacity.setter
-    def capacity(self, value: int = 2) -> None:
-            self.__capacity = self.__capacity * value  
-  

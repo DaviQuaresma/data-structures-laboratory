@@ -201,7 +201,7 @@ def exe():
                         case 3:
                             key = str(input("Digite uma chave para remover: "))
                             result = hash_table.delete(key)
-                            print(f"Valor de retorno: {result}")
+                            print("Removido!" if result else "Chave não existe!")
                         case 4:
                             key = str(input("Digite uma chave para verificar: "))
                             result = hash_table.contains(key)
