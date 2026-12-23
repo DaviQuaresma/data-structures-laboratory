@@ -84,7 +84,7 @@ class HashTable:
         
         return False
      
-    def keys(self) -> list:
+    def keys(self) -> list[str]:
         keys_list = []
         
         for i in self.__buckets:
@@ -95,7 +95,7 @@ class HashTable:
                 
         return keys_list
     
-    def values(self) -> list:
+    def values(self) -> list[str]:
         
         values_list = []
         
