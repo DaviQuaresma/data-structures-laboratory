@@ -243,18 +243,18 @@ def exe():
                     
                     match option:
                         case 1:
-                            data = str(input("Qual é o valor do Nó ?\n"))
+                            data = int(input("Qual é o valor do Nó ?\n"))
                             binary_search_tree.insert(data)
                         case 2:
-                            data = str(input("Digite o valor do nó para achar ele: "))
+                            data = int(input("Digite o valor do nó para achar ele: "))
                             result = binary_search_tree.search(data)
                             print(f"Valor de retorno: {result}")
                         case 3:
-                            data = str(input("Digite o valor do nó para remover: "))
+                            data = int(input("Digite o valor do nó para remover: "))
                             result = binary_search_tree.remove(data)
                             print("Removido!" if result else "Nó não existe!")
                         case 4:
-                            data = str(input("Digite uma chave para verificar: "))
+                            data = int(input("Digite uma chave para verificar: "))
                             result = binary_search_tree.in_order()
                             print(f"Valor de retorno: {result}")
                         case 5:

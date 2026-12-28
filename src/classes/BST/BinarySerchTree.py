@@ -1,5 +1,5 @@
 from __future__ import annotations
-from Node import Node
+from src.classes.BST.Node import Node
 
 # 1. Objetivo
 # Implementar uma Árvore Binária de Busca (Binary Search Tree — BST) manualmente em Python, compreendendo sua propriedade de ordenação, operações fundamentais, travessias e complexidade.
@@ -34,17 +34,58 @@ class BinarySearchTree:
         self.__length = 0
         self.__root = None
     
-    def insert(self, data: str):
+    def insert(self, data: int):
         """
         Insere um novo valor na árvore, respeitando a propriedade BST
         """
+        
+        new_node = Node(data)
+        
+        if not self.__root:
+            self.__root = new_node
+            self.__length = self.__length + 1
+            return
+        
+        current_node = self.__root
+        
+        while current_node:
             
-    def search(self, data: str):
+            if new_node.data < current_node.data:
+                print(f"Atual é maior: {current_node.data}")
+                print(f"O novo é menor: {new_node.data}")
+                print(f"Valor a esquerda do atual: {current_node.left}")
+                
+                if current_node.left:
+                    current_node = current_node.left
+                else:
+                    current_node.left = new_node
+                    self.__length = self.__length + 1
+                    break
+                    
+               
+            elif new_node.data > current_node.data:
+                print(f"Atual é menor: {current_node.data}")
+                print(f"O novo é maior: {new_node.data}")
+                print(f"Valor a direita do atual: {current_node.right}")
+                
+                if current_node.right:
+                    current_node = current_node.right
+                else:
+                    current_node.right = new_node
+                    self.__length = self.__length + 1
+                    break
+                    
+            else:
+                print("duplicado")
+                break
+        
+            
+    def search(self, data: int):
         """
         Busca um valor e informa se ele existe
         """
         
-    def remove(self, data: str):
+    def remove(self, data: int):
         """
         Remove um nó, preservando a propriedade BST
         """
