@@ -1,5 +1,5 @@
 import unittest
-from src.classes.LinkedList import LinkedList
+from src.classes.LinkedList.LinkedList import LinkedList
 
 class TestLinkedList(unittest.TestCase):
     

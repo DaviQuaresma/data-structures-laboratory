@@ -1,6 +1,7 @@
 from src.classes.Stack import Stack
 from src.classes.Queue import Queue
 from src.classes.LinkedList.LinkedList import LinkedList
+from src.classes.BST.BinarySerchTree import BinarySearchTree
 from src.classes.HashTable import HashTable
 
 def exe():
@@ -14,6 +15,7 @@ def exe():
         print("2 - Queue (Fila)")
         print("3 - LinkedList (Lista encadeada)")
         print("4 - HashTable (Tabela chave/valor)")
+        print("5 - BST (Arvore de busca binaria)")
         print("0 - Sair")
         print("=========================")
         option = int(input("Escolha: "))
@@ -212,6 +214,61 @@ def exe():
                         case 6:
                             result = hash_table.values()
                             print(f"Valor de retorno: {result}")
+                        case 8:
+                            print("Voltando...")
+                            break
+            case 5:
+                option = 0
+                binary_search_tree = BinarySearchTree()
+                
+                while True:
+                    print("\n=========================")
+                    print("Escolha uma operação")
+                    print("=========================")
+                    print("1 - Insere um novo valor na árvore, respeitando a propriedade BST")
+                    print("2 - Busca um valor e informa se ele existe")
+                    print("3 - Remove um nó, preservando a propriedade BST")
+                    print("4 - Retorna os valores em ordem crescente")
+                    print("5 - Retorna os valores na ordem raiz, esquerda e direita")
+                    print("6 - Retorna os valores na ordem esquerda, direita e raiz")
+                    print("7 - Verifica se a árvore está vazia")
+                    print("8 - Retorna a quantidade de nós armazenados")
+                    print("9 - Voltar")
+                    print("=========================")
+                    option = int(input("Escolha: "))
+                    print("=========================\n")
+            
+                    if option is None:
+                        continue
+                    
+                    match option:
+                        case 1:
+                            data = str(input("Qual é o valor do Nó ?\n"))
+                            binary_search_tree.insert(data)
+                        case 2:
+                            data = str(input("Digite o valor do nó para achar ele: "))
+                            result = binary_search_tree.search(data)
+                            print(f"Valor de retorno: {result}")
+                        case 3:
+                            data = str(input("Digite o valor do nó para remover: "))
+                            result = binary_search_tree.remove(data)
+                            print("Removido!" if result else "Nó não existe!")
+                        case 4:
+                            data = str(input("Digite uma chave para verificar: "))
+                            result = binary_search_tree.in_order()
+                            print(f"Valor de retorno: {result}")
+                        case 5:
+                            result = binary_search_tree.pre_order()
+                            print(f"Valor de retorno: {result}")
+                        case 6:
+                            result = binary_search_tree.post_order()
+                            print(f"Valor de retorno: {result}")
+                        case 6:
+                            result = binary_search_tree.is_empty()
+                            print("Vazio!" if result else f"Não está vazio")
+                        case 6:
+                            result = binary_search_tree.size()
+                            print(f"Tamanho: {result}")
                         case 8:
                             print("Voltando...")
                             break
