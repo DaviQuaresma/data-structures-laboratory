@@ -1,5 +1,5 @@
 from __future__ import annotations
-from src.classes.Node import Node
+from src.classes.LinkedList.Node import Node
 
 # Especificação — LinkedList v1
 

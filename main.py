@@ -1,6 +1,6 @@
 from src.classes.Stack import Stack
 from src.classes.Queue import Queue
-from src.classes.LinkedList import LinkedList
+from src.classes.LinkedList.LinkedList import LinkedList
 from src.classes.HashTable import HashTable
 
 def exe():
