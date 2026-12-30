@@ -130,11 +130,70 @@ class BinarySearchTree:
                 print("Valor não encontrado na arvore")
                 return
         
-        
+    # Lida com três cenários: 
+    #  - remover uma folha (apenas apaga)
+    #  - remover um nó com um filho (substitui pelo filho) 
+    #  - ou remover um nó com dois filhos (substitui pelo sucessor in-order, o menor valor da subárvore direita, ou pelo predecessor).
     def remove(self, data: int):
         """
         Remove um nó, preservando a propriedade BST
         """
+    
+        level = 0
+            
+        if not self.__root:
+            print("Não tem nós nessa arvore")
+            return
+        
+        if data == self.__root.data:
+            print("Valor encontrado!")
+            print(f"O valor de busca ({data}) é igual ao valor da raiz ({self.__root})")
+            
+            edge_left = self.__root.left
+            edge_right = self.__root.right
+               
+            print(f"Left antes: {self.__root.left}")
+            print(f"Right antes: {self.__root.right}")
+            
+            if edge_left and not edge_right:
+                self.__root = edge_left
+                print(f"Left depois: {self.__root.left}")
+                print(f"Right depois: {self.__root.right}")
+            
+            return data
+        
+        current_node = self.__root
+        
+        while current_node:
+            
+            if data == current_node.data:
+                edge_left = current_node.left
+                edge_right = current_node.right
+                print("Valor encontrado!")
+                print(f"Valor de busca: {data}\nValor comparado: {current_node.data}\nNivel de busca {level}\n")
+                return data
+            
+            elif data < current_node.data:
+                print(f"Valor de busca: {data}\nValor comparado: {current_node.data}\nNivel de busca {level}\n{self.__temp(False)}\n")
+                
+                if current_node.left:
+                    current_node = current_node.left
+                    level = level + 1
+                else:
+                    break
+                
+            elif data > current_node.data:
+                print(f"Valor de busca: {data}\nValor comparado: {current_node.data}\nNivel de busca {level}\n{self.__temp(True)}\n")
+                
+                if current_node.right:
+                    current_node = current_node.right
+                    level = level + 1
+                else:
+                    break
+                    
+            else:
+                print("Valor não encontrado na arvore")
+                return
         
      
     def in_order(self):
