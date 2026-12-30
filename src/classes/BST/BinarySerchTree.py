@@ -79,11 +79,57 @@ class BinarySearchTree:
                 print("duplicado")
                 break
         
+    def __temp(self, n: bool) -> str:
+        return "Descendo para esquerda" if not n else "Descendo para direita"
+        
             
-    def search(self, data: int):
+    def search(self, data: int) -> int | None:
         """
         Busca um valor e informa se ele existe
         """
+        
+        level = 0
+        
+        if not self.__root:
+            print("Não tem nós nessa arvore")
+            return
+        
+        if data == self.__root.data:
+            print("Valor encontrado!")
+            print(f"O valor de busca ({data}) é igual ao valor da raiz ({self.__root})")
+            return data
+        
+        current_node = self.__root
+        
+        while current_node:
+            
+            if data == current_node.data:
+                print("Valor encontrado!")
+                print(f"Valor de busca: {data}\nValor comparado: {current_node.data}\nNivel de busca {level}\n")
+                return data
+            
+            elif data < current_node.data:
+                print(f"Valor de busca: {data}\nValor comparado: {current_node.data}\nNivel de busca {level}\n{self.__temp(False)}\n")
+                
+                if current_node.left:
+                    current_node = current_node.left
+                    level = level + 1
+                else:
+                    break
+                
+            elif data > current_node.data:
+                print(f"Valor de busca: {data}\nValor comparado: {current_node.data}\nNivel de busca {level}\n{self.__temp(True)}\n")
+                
+                if current_node.right:
+                    current_node = current_node.right
+                    level = level + 1
+                else:
+                    break
+                    
+            else:
+                print("Valor não encontrado na arvore")
+                return
+        
         
     def remove(self, data: int):
         """

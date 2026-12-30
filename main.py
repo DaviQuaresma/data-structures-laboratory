@@ -248,7 +248,7 @@ def exe():
                         case 2:
                             data = int(input("Digite o valor do nó para achar ele: "))
                             result = binary_search_tree.search(data)
-                            print(f"Valor de retorno: {result}")
+                            print(f"Encontrado: {result}" if result else "Não encontrado!")
                         case 3:
                             data = int(input("Digite o valor do nó para remover: "))
                             result = binary_search_tree.remove(data)
