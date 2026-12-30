@@ -159,6 +159,11 @@ class BinarySearchTree:
                 self.__root = edge_left
                 print(f"Left depois: {self.__root.left}")
                 print(f"Right depois: {self.__root.right}")
+         
+            if edge_right and not edge_left:
+                self.__root = edge_right
+                print(f"Left depois: {self.__root.left}")
+                print(f"Right depois: {self.__root.right}")
             
             return data
         

@@ -10,7 +10,7 @@ class Node:
         self.__right = None
         
     def __str__(self) -> str:
-        return f"Node(data='{self.__data}')"
+        return f"{self.__data}"
 
     @property
     def left(self) -> Node | None:
